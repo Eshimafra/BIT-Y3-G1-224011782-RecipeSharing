@@ -11,6 +11,10 @@ FlavorShare is a PHP/MySQL recipe-sharing application for XAMPP. It uses exactly
 4. Import `database.sql`.
 5. Open `http://localhost/RecipeSharing/`.
 
+If you already imported the database before recipe image uploads were added, run
+`database_upgrade_recipe_image.sql` once in phpMyAdmin. Uploaded recipe images are
+stored in `assets/uploads/`; ensure the Apache/PHP process can write to that folder.
+
 Database connection settings are in `config/database.php`:
 - Host: `127.0.0.1`
 - Port: `3306`

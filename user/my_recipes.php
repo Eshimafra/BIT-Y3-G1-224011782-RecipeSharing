@@ -8,8 +8,14 @@ require_login();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $recipeId = filter_input(INPUT_POST, 'recipe_id', FILTER_VALIDATE_INT);
+    $imageStmt = $pdo->prepare('SELECT image_path FROM recipes WHERE recipe_id = ? AND user_id = ?');
+    $imageStmt->execute([$recipeId, $_SESSION['user_id']]);
+    $imagePath = $imageStmt->fetchColumn();
     $delete = $pdo->prepare('DELETE FROM recipes WHERE recipe_id = ? AND user_id = ?');
     $delete->execute([$recipeId, $_SESSION['user_id']]);
+    if ($delete->rowCount() > 0) {
+        delete_recipe_image($imagePath === false ? null : $imagePath);
+    }
     redirect('/RecipeSharing/user/my_recipes.php');
 }
 $stmt = $pdo->prepare(
@@ -36,7 +42,7 @@ require __DIR__ . '/../includes/header.php';
         <tbody>
           <?php foreach ($recipes as $recipe): ?>
           <tr>
-            <td><strong><?= e($recipe['title']) ?></strong></td>
+            <td><div class="d-flex align-items-center gap-3"><img class="recipe-thumb" src="<?= e(recipe_image_url($recipe)) ?>" alt=""><strong><?= e($recipe['title']) ?></strong></div></td>
             <td><?= e($recipe['prep_time']) ?></td>
             <td><span class="rating-stars"><i class="bi bi-star-fill"></i> <?= number_format((float) $recipe['average_rating'], 1) ?></span> (<?= (int) $recipe['rating_count'] ?>)</td>
             <td class="text-end">

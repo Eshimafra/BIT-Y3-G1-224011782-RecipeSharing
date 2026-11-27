@@ -31,6 +31,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; background: var
 .recipe-card { border: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(55,74,58,.10); transition: .25s ease; background: #fff; }
 .recipe-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(55,74,58,.16); }
 .recipe-image { height: 190px; object-fit: cover; background: #e8ecdf; }
+.recipe-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; }
+.edit-recipe-preview { display: block; width: min(100%, 360px); height: 200px; object-fit: cover; border-radius: 12px; }
 .rating-stars { color: #f0ad4e; letter-spacing: 1px; }
 .soft-card { background: #fff; border: 0; border-radius: 18px; box-shadow: 0 8px 28px rgba(55,74,58,.08); }
 .stat-card { border: 0; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px rgba(55,74,58,.08); }

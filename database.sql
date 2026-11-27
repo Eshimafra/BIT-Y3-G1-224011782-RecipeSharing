@@ -25,6 +25,7 @@ CREATE TABLE recipes (
     ingredients TEXT NOT NULL,
     instructions TEXT NOT NULL,
     prep_time VARCHAR(50) NOT NULL,
+    image_path VARCHAR(255) NULL,
     PRIMARY KEY (recipe_id),
     KEY idx_recipes_user (user_id),
     KEY idx_recipes_title (title),

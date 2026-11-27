@@ -9,8 +9,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $userId = filter_input(INPUT_POST, 'user_id', FILTER_VALIDATE_INT);
     if ($userId && (int) $userId !== (int) $_SESSION['user_id']) {
+        $imageStmt = $pdo->prepare('SELECT image_path FROM recipes WHERE user_id = ?');
+        $imageStmt->execute([$userId]);
+        $imagePaths = $imageStmt->fetchAll(PDO::FETCH_COLUMN);
         $delete = $pdo->prepare('DELETE FROM users WHERE user_id = ?');
         $delete->execute([$userId]);
+        if ($delete->rowCount() > 0) {
+            foreach ($imagePaths as $imagePath) {
+                delete_recipe_image($imagePath);
+            }
+        }
     }
     redirect('/RecipeSharing/admin/users.php');
 }

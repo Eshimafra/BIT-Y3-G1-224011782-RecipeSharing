@@ -61,6 +61,12 @@ Test the homepage, explore page, recipe details, registration and login pages.
 
 | Test | Expected result |
 |---|---|
+| Add a recipe without an image | Submission is rejected |
+| Upload a valid JPEG, PNG or WebP image up to 5 MB | Image is saved and appears on recipe cards and details |
+| Upload a non-image file or unsupported image format | Upload is rejected |
+| Upload an image larger than 5 MB or 6000 × 6000 pixels | Upload is rejected with a validation message |
+| Edit a recipe without selecting a new image | Existing image remains unchanged |
+| Replace an image while editing | New image appears and old uploaded image is removed |
 | Submit a recipe with blank fields | Validation error shown |
 | Submit a valid recipe | Recipe is saved for the logged-in user |
 | Open the new recipe | Full details are displayed |
